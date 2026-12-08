@@ -30,10 +30,36 @@ export const SETOR_CONTATOS = {
 } as const;
 export const EXPEDIENTE = { abre: 9, fecha: 17, dias: 'Segunda a sexta' } as const;
 export const HORARIO_ATENDIMENTO = `${EXPEDIENTE.dias}, das ${EXPEDIENTE.abre}h às ${EXPEDIENTE.fecha}h`;
-/** Dias sem expediente (feriados, pontos facultativos), com data YYYY-MM-DD no horário de Maceió. */
+/**
+ * Dias sem expediente (feriados, pontos facultativos), com data YYYY-MM-DD no horário de Maceió.
+ * Revisar todo ano: nacionais, estaduais de AL, municipais de Maceió e recesso, se houver.
+ */
 export type DiaSemExpediente = { data: string; motivo?: string };
 export const DIAS_SEM_EXPEDIENTE: DiaSemExpediente[] = [
+  // 2026
   { data: '2026-10-30', motivo: 'Dia do Servidor Público' },
   { data: '2026-11-02', motivo: 'Finados' },
+  { data: '2026-12-08', motivo: 'Nossa Senhora da Conceição' },
+  { data: '2026-12-25', motivo: 'Natal' },
+  // 2027
+  { data: '2027-01-01', motivo: 'Confraternização Universal' },
+  { data: '2027-02-08', motivo: 'Carnaval' },
+  { data: '2027-02-09', motivo: 'Carnaval' },
+  { data: '2027-03-26', motivo: 'Sexta-feira da Paixão' },
+  { data: '2027-04-21', motivo: 'Tiradentes' },
+  { data: '2027-05-27', motivo: 'Corpus Christi' },
+  { data: '2027-06-24', motivo: 'São João' },
+  { data: '2027-06-29', motivo: 'São Pedro' },
+  { data: '2027-08-27', motivo: 'Nossa Senhora dos Prazeres' },
+  { data: '2027-09-07', motivo: 'Independência do Brasil' },
+  { data: '2027-09-16', motivo: 'Emancipação Política de Alagoas' },
+  { data: '2027-10-12', motivo: 'Nossa Senhora Aparecida' },
+  { data: '2027-10-28', motivo: 'Dia do Servidor Público' },
+  { data: '2027-11-02', motivo: 'Finados' },
+  { data: '2027-11-15', motivo: 'Proclamação da República' },
+  { data: '2027-11-20', motivo: 'Dia da Consciência Negra' },
+  { data: '2027-11-30', motivo: 'Dia do Evangélico' },
+  { data: '2027-12-08', motivo: 'Nossa Senhora da Conceição' },
+  { data: '2027-12-25', motivo: 'Natal' },
 ];
 export const telefoneHref = (telefone: string) => `tel:+55${telefone.replace(/\D/g, '')}`;
