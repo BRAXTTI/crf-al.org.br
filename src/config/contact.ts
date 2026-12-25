@@ -41,6 +41,10 @@ export const DIAS_SEM_EXPEDIENTE: DiaSemExpediente[] = [
   { data: '2026-11-02', motivo: 'Finados' },
   { data: '2026-12-08', motivo: 'Nossa Senhora da Conceição' },
   { data: '2026-12-25', motivo: 'Natal' },
+  { data: '2026-12-28', motivo: 'Recesso de fim de ano' },
+  { data: '2026-12-29', motivo: 'Recesso de fim de ano' },
+  { data: '2026-12-30', motivo: 'Recesso de fim de ano' },
+  { data: '2026-12-31', motivo: 'Recesso de fim de ano' },
   // 2027
   { data: '2027-01-01', motivo: 'Confraternização Universal' },
   { data: '2027-02-08', motivo: 'Carnaval' },

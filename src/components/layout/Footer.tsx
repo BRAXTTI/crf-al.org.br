@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { AVISO_RECESSO, avisoRecessoAtivo } from '@/config/aviso-recesso';
 import { ATENDIMENTO, LOCAIS, HORARIO_ATENDIMENTO, telefoneHref } from '@/config/contact';
 import {
   MapPin,
@@ -41,7 +42,8 @@ const socialLinks = SOCIAL_LINKS.map((social) => ({
 }));
 
 export default function Footer() {
-  const ano = useHojeEmMaceio().slice(0, 4);
+  const hoje = useHojeEmMaceio();
+  const ano = hoje.slice(0, 4);
   return (
     <footer className="relative mt-6 overflow-hidden rounded-t-2xl bg-[#0B192C] text-white sm:mt-10 sm:rounded-t-3xl">
       <div className="absolute top-0 right-0 w-96 h-96 bg-crfal-blue-light rounded-full translate-x-1/2 -translate-y-1/2 opacity-10" />
@@ -81,6 +83,7 @@ export default function Footer() {
                   <div className="text-sm text-white/80">
                     <p className="font-medium text-white">Horário de Funcionamento</p>
                     <p>{HORARIO_ATENDIMENTO} (sem pausa para o almoço)</p>
+                    {avisoRecessoAtivo(hoje) && <p className="mt-1 font-medium text-crfal-gold">{AVISO_RECESSO.TEXTO}</p>}
                   </div>
                 </div>
 

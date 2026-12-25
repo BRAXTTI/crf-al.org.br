@@ -1,3 +1,4 @@
+import { AVISO_RECESSO, avisoRecessoAtivo } from '@/config/aviso-recesso';
 import { ATENDIMENTO, LOCAIS, SETOR_CONTATOS, HORARIO_ATENDIMENTO } from '@/config/contact';
 import { useEffect, useState, type ElementType, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
@@ -24,7 +25,7 @@ import {
 } from 'lucide-react';
 import SEO from '@/components/SEO';
 import PageHero, { PageHeroAction } from '@/components/block/page-hero';
-import { useStatusAtendimento } from '@/lib/maceio';
+import { useHojeEmMaceio, useStatusAtendimento } from '@/lib/maceio';
 import { BOLETOS_URL } from '@/config/site';
 
 /* -------------------------------------------------------------------------- */
@@ -138,6 +139,7 @@ function SectionTitle({ title, text, id }: { title: string; text?: string; id: s
 
 export default function ContactPage() {
   const status = useStatusAtendimento();
+  const hoje = useHojeEmMaceio();
 
   return (
     <div className="min-h-screen">
@@ -150,7 +152,7 @@ export default function ContactPage() {
       <PageHero
         breadcrumb={[{ label: 'Início', href: '/' }, { label: 'Fale Conosco' }]}
         title="Fale Conosco"
-        lead={`Fale com o setor certo por telefone, e-mail ou WhatsApp. ${HORARIO_ATENDIMENTO}.`}
+        lead={`Fale com o setor certo por telefone, e-mail ou WhatsApp. ${HORARIO_ATENDIMENTO}.${avisoRecessoAtivo(hoje) ? ` ${AVISO_RECESSO.TEXTO}` : ''}`}
         actions={<PageHeroAction href={waLink(ATENDIMENTO.whatsapp)}>WhatsApp do atendimento</PageHeroAction>}
       >
         <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-13 font-medium text-white/90">
