@@ -28,9 +28,10 @@ const vite = await createServer({
 
 try {
   const load = (p) => vite.ssrLoadModule(p);
-  const [site, contato, req, serv, guias, manual] = await Promise.all([
+  const [site, contato, aviso, req, serv, guias, manual] = await Promise.all([
     load('/src/config/site.ts'),
     load('/src/config/contact.ts'),
+    load('/src/config/aviso-recesso.ts'),
     load('/src/data/requerimentos.ts'),
     load('/src/data/servicos.ts'),
     load('/src/data/tutoriais-guias.ts'),
@@ -43,6 +44,13 @@ try {
 
   L.push('# Base de conhecimento do atendimento do CRF-AL');
   L.push('Fonte: site oficial do CRF-AL. Use só o que está aqui. Sempre que citar um serviço, mande o link da página.');
+
+  // Aviso de recesso (some do build a partir de aviso.AVISO_RECESSO.RETOMADA; ATIVO=false tira antes)
+  const hojeMaceio = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Maceio' }).format(new Date());
+  if (aviso.avisoRecessoAtivo(hojeMaceio)) {
+    L.push('\n## AVISO IMPORTANTE: recesso de fim de ano');
+    L.push(`${aviso.AVISO_RECESSO.TEXTO} Até lá o atendimento (presencial, telefone, WhatsApp e e-mail) e o conselho/plenária não funcionam. Se alguém perguntar por atendimento, prazo ou resposta nesse período, informe o recesso e a volta em 04/01/2027 (segunda-feira), e diga que a equipe responde depois da volta. Os serviços online do site continuam acessíveis.`);
+  }
 
   // Contatos e locais
   const at = contato.ATENDIMENTO;
